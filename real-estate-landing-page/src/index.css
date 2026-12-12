@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0F171A;
+  --color-obsidian-soft: #172327;
+  --color-alabaster: #F9F8F6;
+  --color-stone-warm: #EFECE6;
+  --color-stone-border: #E2DDD4;
+  --color-bronze: #B98E46;
+  --color-bronze-light: #D5AF6D;
+  --color-emerald-deep: #153B34;
+  --color-slate-muted: #5C6568;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F9F8F6;
+    color: #11171A;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Subtle architectural floor-plan blueprint grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 26, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Refined glass surfaces */
+.glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 26, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Custom sleek range slider for Mortgage & ROI calculators */
+input[type="range"].luxury-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].luxury-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(185, 142, 70, 0.25);
+}
+
+input[type="range"].luxury-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: #C69C53;
+  border: 2.5px solid #0F171A;
+  margin-top: -7px;
+  box-shadow: 0 2px 10px rgba(185, 142, 70, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].luxury-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 4px 14px rgba(185, 142, 70, 0.65);
+}
+
+input[type="range"].luxury-range-light::-webkit-slider-thumb {
+  border-color: #FFFFFF;
+}
+
+/* Ambient subtle shimmer animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
